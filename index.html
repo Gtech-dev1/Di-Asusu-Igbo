@@ -1,43 +1,76 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Akwa App - Tap to Understand Igbo</title>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Igbo Amaka - 50 Words</title>
 <style>
-body{font-family:Arial,sans-serif;background:#FFF9F0;margin:0;padding:16px;color:#222}
-.header{background:#FF6B35;color:white;padding:18px;border-radius:16px;text-align:center}
-.header h1{margin:0;font-size:28px}
-.header p{margin:4px 0 0;font-size:14px}
-.lesson{background:white;padding:16px;border-radius:16px;margin-bottom:16px;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
-.lesson h2{margin:0 0 8px;color:#FF6B35}
-.sentence{font-size:22px;line-height:1.8;margin:12px 0}
-.word{color:#FF6B35;font-weight:bold;cursor:pointer;border-bottom:2px dotted #FF6B35;padding:0 2px}
-.card{display:none;background:#2EC4B6;color:white;padding:14px;border-radius:12px;margin-top:10px}
-.card h3{margin:0 0 6px}
-.card p{margin:4px 0;font-size:15px}
-.btn{background:white;color:#2EC4B6;border:none;padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer;margin-top:8px}
-.notes{background:#FFF3CD;padding:12px;border-radius:12px;margin-top:10px;font-size:14px}
-.footer{text-align:center;font-size:12px;color:#888;margin-top:20px}
-</style>
-</head>
-<body>
-<div class="header"><h1>AKWA APP</h1><p>Tap any Igbo word to understand it</p></div>
-<div class="lesson"><h2>Lesson 1: Akwa — Cry vs Cloth</h2><p><b>Tap the coloured words:</b></p>
-<div class="sentence">Ọ na-<span class="word" onclick="show('akwa1')">ákwá</span> <span class="word" onclick="show('akwa2')">ákwá</span>.</div>
-<div class="sentence">Ọ na-<span class="word" onclick="show('akwa1')">ákwá</span> <span class="word" onclick="show('akwa3')">ákwà</span>.</div>
-<div id="akwa1" class="card"><h3>ákwá — to cry / to sew</h3><p>Verb. Depends on next word.</p><button class="btn" onclick="hide('akwa1')">Close</button></div>
-<div id="akwa2" class="card"><h3>ákwá — cry</h3><p>He is crying 😢 Point to eyes + tears.</p><button class="btn" onclick="hide('akwa2')">Close</button></div>
-<div id="akwa3" class="card"><h3>ákwà — cloth</h3><p>He is sewing cloth 🪡 Point to cloth + needle.</p><button class="btn" onclick="hide('akwa3')">Close</button></div>
-<div class="notes"><b>Teacher Note:</b> Same first 3 words. Only last tone changes.</div></div>
-<div class="lesson"><h2>Lesson 2: Obi — Heart vs Palace</h2>
-<div class="sentence"><span class="word" onclick="show('obi1')">Obi</span> m na-akụ ọsọ ọsọ.</div>
-<div class="sentence">Eze nọ n'<span class="word" onclick="show('obi2')">obi</span> ya.</div>
-<div id="obi1" class="card"><h3>Obi — heart</h3><p>My heart is beating fast ❤️ Inside you.</p><button class="btn" onclick="hide('obi1')">Close</button></div>
-<div id="obi2" class="card"><h3>Obi — palace</h3><p>The King is in his palace 🏠 Outside you.</p><button class="btn" onclick="hide('obi2')">Close</button></div><div class="lesson"><h2>Lesson 3: Isi — Head vs Source</h2>
-<div class="sentence"><span class="word" onclick="show('isi1')">Isi</span> m na-awa m mgbu. <button onclick="speak('Isi m na-awa m mgbu')">🔊</button></div>
-<div class="sentence"><span class="word" onclick="show('isi2')">Isi</span> mmiri dị n'azụ ụlọ. <button onclick="speak('Isi mmiri di n azu ulo')">🔊</button></div>
-<div id="isi1" class="card"><h3>Isi — head</h3><p>My head is paining me 🤕 Point to head.</p><button class="btn" onclick="hide('isi1')">Close</button></div>
-<div id="isi2" class="card"><h3>Isi — source / spring</h3><p>The source of water is behind the house 💧 Point to where water comes from.</p><button class="btn" onclick="hide('isi2')">Close</button></div>
-<div class="notes"><b>Teacher Note:</b> Your head is the source of your thoughts. The spring is the source of water.</div></div>
-<div class="footer">Akwa App • Igbo Only • Phase 1</div> <script>function show(id){document.getElementById(id).style.display='block';}function hide(id){document.getElementById(id).style.display='none';}function speak(t){let u=new SpeechSynthesisUtterance(t);u.lang='ig-NG';u.rate=0.8;speechSynthesis.speak(u);}</script>
+body{font-family:Arial,sans-serif;background:#fff8e7;margin:0;padding:15px}
+h1{text-align:center;color:#0a6b3c}.sub{text-align:center;color:#555;margin-top:-10px}
+.lesson{background:#fff;border:2px solid #0a6b3c;border-radius:12px;padding:15px;margin:15px 0}
+.sentence{font-size:19px;line-height:1.9;margin:10px 0}
+.w{color:#0a6b3c;font-weight:bold;border-bottom:2px dotted #0a6b3c;cursor:pointer;padding:0 2px}
+button{font-size:18px;border:none;background:#0a6b3c;color:#fff;border-radius:8px;padding:6px 10px;cursor:pointer}
+#card{position:fixed;left:10px;right:10px;bottom:10px;background:#fff;border:3px solid #0a6b3c;border-radius:15px;padding:15px;display:none;z-index:99}
+.notes{background:#e8f5e9;padding:10px;border-radius:8px;margin-top:10px;font-size:14px}
+</style></head><body>
+<h1>🌍 Igbo Amaka</h1><p class="sub">50 Words • Tap ANY word • Tap 🔊 to hear</p>
+
+<div class="lesson"><h2>1: Body - Ahu</h2>
+<div class="sentence"><span class="w" onclick="showW('obi')">Obi</span> <span class="w" onclick="showW('m')">m</span> <span class="w" onclick="showW('naawa')">na-awa</span> <span class="w" onclick="showW('m')">m</span> <span class="w" onclick="showW('mgbu')">mgbu</span>. <button onclick="speak('Oh-bee m nah-ah-wah m mm-boo')">🔊</button></div>
+<div class="sentence"><span class="w" onclick="showW('isi')">Isi</span> <span class="w" onclick="showW('m')">m</span> <span class="w" onclick="showW('di')">di</span> <span class="w" onclick="showW('n')">n</span> <span class="w" onclick="showW('elu')">elu</span> <span class="w" onclick="showW('ahu')">ahu</span> <span class="w" onclick="showW('m')">m</span>. <button onclick="speak('Ee-see m dee neh-loo ah-hoo m')">🔊</button></div>
+<div class="notes">Body parts: Obi=heart, Isi=head, Ahu=body</div></div>
+
+<div class="lesson"><h2>2: Face</h2>
+<div class="sentence"><span class="w" onclick="showW('anya')">Anya</span> <span class="w" onclick="showW('m')">m</span> <span class="w" onclick="showW('di')">di</span> <span class="w" onclick="showW('n')">n</span> <span class="w" onclick="showW('ihu')">ihu</span> <span class="w" onclick="showW('m')">m</span>. <button onclick="speak('Ahn-yah m dee nee-hoo m')">🔊</button></div>
+<div class="sentence"><span class="w" onclick="showW('imi')">Imi</span> <span class="w" onclick="showW('m')">m</span> <span class="w" onclick="showW('naawa')">na-awa</span> <span class="w" onclick="showW('m')">m</span> <span class="w" onclick="showW('mgbu')">mgbu</span>. <button onclick="speak('Ee-mee m nah-ah-wah m mm-boo')">🔊</button></div>
+<div class="notes">Anya=eye, Imi=nose, Onu=mouth, Nti=ear, Eze=teeth</div></div>
+
+<div class="lesson"><h2>3: Hand & Leg</h2>
+<div class="sentence"><span class="w" onclick="showW('aka')">Aka</span> <span class="w" onclick="showW('m')">m</span> <span class="w" onclick="showW('naawa')">na-awa</span> <span class="w" onclick="showW('m')">m</span> <span class="w" onclick="showW('mgbu')">mgbu</span>. <button onclick="speak('Ah-kah m nah-ah-wah m mm-boo')">🔊</button></div>
+<div class="sentence"><span class="w" onclick="showW('ukwu')">Ukwu</span> <span class="w" onclick="showW('m')">m</span> <span class="w" onclick="showW('di')">di</span> <span class="w" onclick="showW('ike')">ike</span>. <button onclick="speak('Oo-kwoo m dee ee-keh')">🔊</button></div>
+<div class="notes">Aka=hand, Ukwu=leg, Ike=strong</div></div>
+
+<div class="lesson"><h2>4: People</h2>
+<div class="sentence"><span class="w" onclick="showW('nne')">Nne</span> <span class="w" onclick="showW('m')">m</span> <span class="w" onclick="showW('bu')">bu</span> <span class="w" onclick="showW('nwanyi')">nwanyi</span> <span class="w" onclick="showW('oma')">oma</span>. <button onclick="speak('Nneh m boo nwah-yee oh-mah')">🔊</button></div>
+<div class="sentence"><span class="w" onclick="showW('nna')">Nna</span> <span class="w" onclick="showW('m')">m</span> <span class="w" onclick="showW('bu')">bu</span> <span class="w" onclick="showW('nwoke')">nwoke</span> <span class="w" onclick="showW('oma')">oma</span>. <button onclick="speak('Nnah m boo nwoh-keh oh-mah')">🔊</button></div>
+<div class="notes">Nne=mother, Nna=father, Nwa=child, Nwanne=sibling, Enyi=friend</div></div>
+
+<div class="lesson"><h2>5: Family & Home</h2>
+<div class="sentence"><span class="w" onclick="showW('nwanne')">Nwanne</span> <span class="w" onclick="showW('m')">m</span> <span class="w" onclick="showW('bu')">bu</span> <span class="w" onclick="showW('enyi')">enyi</span> <span class="w" onclick="showW('m')">m</span>. <button onclick="speak('Nwah-nneh m boo ehn-yee m')">🔊</button></div>
+<div class="sentence"><span class="w" onclick="showW('ulo')">Ulo</span> <span class="w" onclick="showW('m')">m</span> <span class="w" onclick="showW('di')">di</span> <span class="w" onclick="showW('n')">n</span> <span class="w" onclick="showW('ezi')">ezi</span>. <button onclick="speak('Oo-loh m dee neh-zee')">🔊</button></div>
+<div class="notes">Ulo=house, Ezi=compound, Mmadu=person, Okenye=elder, Obere=small</div></div>
+
+<div class="lesson"><h2>6: Food & Market</h2>
+<div class="sentence"><span class="w" onclick="showW('nri')">Nri</span> <span class="w" onclick="showW('di')">di</span> <span class="w" onclick="showW('uto')">uto</span>. <button onclick="speak('Nn-ree dee oo-toh')">🔊</button></div>
+<div class="sentence"><span class="w" onclick="showW('mmiri')">Mmiri</span> <span class="w" onclick="showW('di')">di</span> <span class="w" onclick="showW('n')">n</span> <span class="w" onclick="showW('ahia')">ahia</span>. <button onclick="speak('Mmee-ree dee nah-hee-ah')">🔊</button></div>
+<div class="notes">Nri=food, Mmiri=water, Ahia=market, Ugbo=farm</div></div>
+
+<div class="lesson"><h2>7: Nature</h2>
+<div class="sentence"><span class="w" onclick="showW('anyanwu')">Anyanwu</span> <span class="w" onclick="showW('di')">di</span> <span class="w" onclick="showW('n')">n</span> <span class="w" onclick="showW('elu')">elu</span>. <button onclick="speak('Ah-nyahn-woo dee neh-loo')">🔊</button></div>
+<div class="sentence"><span class="w" onclick="showW('onwa')">Onwa</span> <span class="w" onclick="showW('na')">na</span> <span class="w" onclick="showW('kpakpando')">kpakpando</span> <span class="w" onclick="showW('di')">di</span> <span class="w" onclick="showW('n')">n</span> <span class="w" onclick="showW('abali')">abali</span>. <button onclick="speak('Ohn-wah nah kpah-kpahn-doh dee nah-bah-lee')">🔊</button></div>
+<div class="notes">Anyanwu=sun, Onwa=moon, Kpakpando=star, Ugwu=mountain</div></div>
+
+<div class="lesson"><h2>8: Time</h2>
+<div class="sentence"><span class="w" onclick="showW('taa')">Taa</span> <span class="w" onclick="showW('bu')">bu</span> <span class="w" onclick="showW('ubochi')">ubochi</span> <span class="w" onclick="showW('oma')">oma</span>. <button onclick="speak('Tah boo oo-boh-chee oh-mah')">🔊</button></div>
+<div class="sentence"><span class="w" onclick="showW('echi')">Echi</span> <span class="w" onclick="showW('m')">m</span> <span class="w" onclick="showW('ga')">ga</span> <span class="w" onclick="showW('ahia')">ahia</span>. <button onclick="speak('Eh-chee m gah ah-hee-ah')">🔊</button></div>
+<div class="notes">Taa=today, Echi=tomorrow, Ubochi=day, Abali=night, Ututu=morning, Ehihie=afternoon</div></div>
+
+<div class="lesson"><h2>9: Pronouns</h2>
+<div class="sentence"><span class="w" onclick="showW('m')">M</span> <span class="w" onclick="showW('bu')">bu</span> <span class="w" onclick="showW('mmadu')">mmadu</span>. <button onclick="speak('M boo mmah-doo')">🔊</button></div>
+<div class="sentence"><span class="w" onclick="showW('gi')">Gi</span> <span class="w" onclick="showW('bu')">bu</span> <span class="w" onclick="showW('enyi')">enyi</span> <span class="w" onclick="showW('m')">m</span>. <button onclick="speak('Gee boo ehn-yee m')">🔊</button></div>
+<div class="notes">M=my/I, Gi=you, Ya=him/her, Anyi=we, Unu=you all, Ha=they</div></div>
+
+<div class="lesson"><h2>10: Place</h2>
+<div class="sentence"><span class="w" onclick="showW('obi')">Obi</span> <span class="w" onclick="showW('di')">di</span> <span class="w" onclick="showW('n')">n</span> <span class="w" onclick="showW('etiti')">etiti</span> <span class="w" onclick="showW('ahu')">ahu</span>. <button onclick="speak('Oh-bee dee neh-tee-tee ah-hoo')">🔊</button></div>
+<div class="sentence"><span class="w" onclick="showW('isi')">Isi</span> <span class="w" onclick="showW('mmiri')">mmiri</span> <span class="w" onclick="showW('di')">di</span> <span class="w" onclick="showW('n')">n</span> <span class="w" onclick="showW('azu')">azu</span> <span class="w" onclick="showW('ulo')">ulo</span>. <button onclick="speak('Ee-see mmee-ree dee nah-zoo oo-loh')">🔊</button></div>
+<div class="notes">Etiti=centre, Azu=behind, Elu=up/top</div></div>
+
+<div id="card"><h3 id="ctitle"></h3><p id="ctext"></p><button onclick="document.getElementById('card').style.display='none'">Close</button></div>
+<script>
+var D={
+obi:"Obi = Heart ❤️ / Centre",isi:"Isi = Head 🤕 / Source of water 💧",aka:"Aka = Hand ✋ / Taste",anya:"Anya = Eye 👁️ / Face",nti:"Nti = Ear 👂",imi:"Imi = Nose 👃",onu:"Onu = Mouth 👄",eze:"Eze = Teeth 🦷",ukwu:"Ukwu = Leg 🦵",ahu:"Ahu = Body 🧍",
+m:"M = My / I",gi:"Gi = You",ya:"Ya = Him / Her",anyi:"Anyi = We / Us",unu:"Unu = You all",ha:"Ha = They / Them",naawa:"Na-awa = Is paining / Hurting",mgbu:"Mgbu = Pain",di:"Di = Is",n:"N' = In / At",etiti:"Etiti = Centre / Middle",ulo:"Ulo = House / Home",mmiri:"Mmiri = Water 💧",azu:"Azu = Behind / Back",nri:"Nri = Food 🍲",uto:"Uto = Sweet / Tasty",ihu:"Ihu = Face / Front",nne:"Nne = Mother 🤱",nna:"Nna = Father 👨",nwa:"Nwa = Child 👶",
+nwanne:"Nwanne = Sibling / Brother / Sister",enyi:"Enyi = Friend 🤝",ezi:"Ezi = Compound / Family yard",ahia:"Ahia = Market 🛍️",ugbo:"Ugbo = Farm 🌾",ugwu:"Ugwu = Mountain ⛰️",anyanwu:"Anyanwu = Sun ☀️",onwa:"Onwa = Moon 🌙 / Month",kpakpando:"Kpakpando = Star ⭐",taa:"Taa = Today",echi:"Echi = Tomorrow",ubochi:"Ubochi = Day",abali:"Abali = Night 🌙",ututu:"Ututu = Morning 🌅",ehihie:"Ehihie = Afternoon ☀️",
+mmadu:"Mmadu = Person / Human",nwoke:"Nwoke = Man 👨",nwanyi:"Nwanyi = Woman 👩",okenye:"Okenye = Elder / Old person",obere:"Obere = Small / Little",oma:"Oma = Good / Fine",bu:"Bu = Is (for identity)",elu:"Elu = Up / Top",ike:"Ike = Strong / Power",na:"Na = And / With",ga:"Ga = Will go"
+};
+function showW(w){document.getElementById('ctitle').innerText=w;document.getElementById('ctext').innerText=D[w]||w;document.getElementById('card').style.display='block';}
+function speak(t){var u=new SpeechSynthesisUtterance(t);u.rate=0.7;u.lang='en-NG';speechSynthesis.cancel();speechSynthesis.speak(u);}
+</script></body></html>
